@@ -1,0 +1,11 @@
+{
+  "contractAddress": "",
+  "chain": {
+    "id": 57073,
+    "name": "Ink",
+    "nativeCurrency": { "name": "Ether", "symbol": "ETH", "decimals": 18 },
+    "rpcUrls": ["https://rpc-gel.inkonchain.com", "https://rpc-qnd.inkonchain.com"],
+    "explorerUrl": "https://explorer.inkonchain.com"
+  },
+  "ipfsGateway": "https://ipfs.io/ipfs/"
+}

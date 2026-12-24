@@ -1,0 +1,543 @@
+{
+  "seed": "SHRINKS / purple couch / vol.01",
+  "size": 1000,
+  "unique": 1000,
+  "retries": 0,
+  "definition": "rarity is the observed percent of the whole edition with this value, including linked traits.",
+  "draws": {
+    "Archetype": {
+      "Foil Hat Frank": 10,
+      "Nonna Nonfungible": 9,
+      "Hashrate Hank": 9,
+      "Gwei Grease": 9,
+      "Minty Fresh": 8,
+      "Reverend Rug": 8,
+      "Bridge Boss Bea": 10,
+      "Cold Wallet Walt": 9,
+      "The Floor Sweeper": 8,
+      "Mona Mint": 10,
+      "Lawn Guy Larry": 7,
+      "Dr. Inkwell": 5
+    },
+    "Background": {
+      "Lilac radio": 24,
+      "Pool party": 20,
+      "Midnight": 13,
+      "Violet rays": 17,
+      "Bubblegum": 12,
+      "Newsprint": 10,
+      "Mint fizz": 4
+    },
+    "Couch": {
+      "Royal velvet": 49,
+      "Ultraviolet": 23,
+      "Lavender vinyl": 18,
+      "Blackberry": 10
+    },
+    "Clothing": {
+      "Hoodie": 25,
+      "Varsity": 19,
+      "Striped tee": 19,
+      "Satin lapels": 15,
+      "Lab coat": 10,
+      "Track jacket": 12
+    },
+    "Colorway": {
+      "Ink": 26,
+      "Ice": 18,
+      "Lemon": 9,
+      "Berry": 12,
+      "Plum": 23,
+      "Seafoam": 12
+    },
+    "Eyewear": {
+      "Bare eyes": 52,
+      "Round readers": 19,
+      "Night shift": 12,
+      "Monocle": 9,
+      "Pixel shades": 8
+    },
+    "Expression": {
+      "Side-eye": 34,
+      "Wide awake": 27,
+      "Raised brow": 23,
+      "Blissed out": 16
+    },
+    "Balloon": {
+      "Classic": 61,
+      "Cloud": 22,
+      "Burst": 17
+    },
+    "Accent": {
+      "Sparkles": 31,
+      "Lightning": 21,
+      "Love": 17,
+      "Sweat": 20,
+      "Eureka": 11
+    },
+    "Pose": {
+      "Listening": 41,
+      "Leaning in": 36,
+      "Double take": 23
+    }
+  },
+  "linked": "Archetype determines Character, Degen type, Signature and Speech bubble. Nonna and Bea also wear their signature eyewear.",
+  "traits": {
+    "Archetype": {
+      "Dr. Inkwell": {
+        "count": 34,
+        "rarity": 3.4
+      },
+      "Reverend Rug": {
+        "count": 70,
+        "rarity": 7
+      },
+      "Minty Fresh": {
+        "count": 79,
+        "rarity": 7.9
+      },
+      "Cold Wallet Walt": {
+        "count": 79,
+        "rarity": 7.9
+      },
+      "The Floor Sweeper": {
+        "count": 79,
+        "rarity": 7.9
+      },
+      "Nonna Nonfungible": {
+        "count": 84,
+        "rarity": 8.4
+      },
+      "Hashrate Hank": {
+        "count": 86,
+        "rarity": 8.6
+      },
+      "Gwei Grease": {
+        "count": 86,
+        "rarity": 8.6
+      },
+      "Lawn Guy Larry": {
+        "count": 87,
+        "rarity": 8.7
+      },
+      "Foil Hat Frank": {
+        "count": 97,
+        "rarity": 9.7
+      },
+      "Mona Mint": {
+        "count": 103,
+        "rarity": 10.3
+      },
+      "Bridge Boss Bea": {
+        "count": 116,
+        "rarity": 11.6
+      }
+    },
+    "Character": {
+      "Octopus": {
+        "count": 34,
+        "rarity": 3.4
+      },
+      "Vulture": {
+        "count": 70,
+        "rarity": 7
+      },
+      "Ghost": {
+        "count": 79,
+        "rarity": 7.9
+      },
+      "Penguin": {
+        "count": 79,
+        "rarity": 7.9
+      },
+      "Skeleton": {
+        "count": 79,
+        "rarity": 7.9
+      },
+      "Beaver": {
+        "count": 86,
+        "rarity": 8.6
+      },
+      "Raccoon": {
+        "count": 97,
+        "rarity": 9.7
+      },
+      "Cat": {
+        "count": 103,
+        "rarity": 10.3
+      },
+      "Human": {
+        "count": 373,
+        "rarity": 37.3
+      }
+    },
+    "Degen type": {
+      "The converted shrink": {
+        "count": 34,
+        "rarity": 3.4
+      },
+      "Memecoin preacher": {
+        "count": 70,
+        "rarity": 7
+      },
+      "One-of-one artist": {
+        "count": 79,
+        "rarity": 7.9
+      },
+      "Self-custody purist": {
+        "count": 79,
+        "rarity": 7.9
+      },
+      "NFT bargain hunter": {
+        "count": 79,
+        "rarity": 7.9
+      },
+      "NFT collector": {
+        "count": 84,
+        "rarity": 8.4
+      },
+      "Home miner": {
+        "count": 86,
+        "rarity": 8.6
+      },
+      "Gas watcher": {
+        "count": 86,
+        "rarity": 8.6
+      },
+      "Sat stacker": {
+        "count": 87,
+        "rarity": 8.7
+      },
+      "Bitcoin OG": {
+        "count": 97,
+        "rarity": 9.7
+      },
+      "PFP maximalist": {
+        "count": 103,
+        "rarity": 10.3
+      },
+      "Chain hopper": {
+        "count": 116,
+        "rarity": 11.6
+      }
+    },
+    "Signature": {
+      "Fountain pen": {
+        "count": 34,
+        "rarity": 3.4
+      },
+      "Chrome microphone": {
+        "count": 70,
+        "rarity": 7
+      },
+      "Spray can": {
+        "count": 79,
+        "rarity": 7.9
+      },
+      "Frozen key": {
+        "count": 79,
+        "rarity": 7.9
+      },
+      "Broom": {
+        "count": 79,
+        "rarity": 7.9
+      },
+      "Cat-eye glasses": {
+        "count": 84,
+        "rarity": 8.4
+      },
+      "Miner's helmet": {
+        "count": 86,
+        "rarity": 8.6
+      },
+      "Spark plug": {
+        "count": 86,
+        "rarity": 8.6
+      },
+      "Ear defenders": {
+        "count": 87,
+        "rarity": 8.7
+      },
+      "Tinfoil hat": {
+        "count": 97,
+        "rarity": 9.7
+      },
+      "Hand mirror": {
+        "count": 103,
+        "rarity": 10.3
+      },
+      "Biker shades": {
+        "count": 116,
+        "rarity": 11.6
+      }
+    },
+    "Speech bubble": {
+      "Ink-dipped Bitcoin": {
+        "count": 34,
+        "rarity": 3.4
+      },
+      "Rolled rug": {
+        "count": 70,
+        "rarity": 7
+      },
+      "Pixel skull": {
+        "count": 79,
+        "rarity": 7.9
+      },
+      "Frost lock": {
+        "count": 79,
+        "rarity": 7.9
+      },
+      "Heart, skull and cat": {
+        "count": 79,
+        "rarity": 7.9
+      },
+      "Framed pixel heart": {
+        "count": 84,
+        "rarity": 8.4
+      },
+      "Bitcoin pickaxe": {
+        "count": 86,
+        "rarity": 8.6
+      },
+      "Ethereum": {
+        "count": 86,
+        "rarity": 8.6
+      },
+      "Sprouting Bitcoin": {
+        "count": 87,
+        "rarity": 8.7
+      },
+      "Bitcoin": {
+        "count": 97,
+        "rarity": 9.7
+      },
+      "Pixel cat": {
+        "count": 103,
+        "rarity": 10.3
+      },
+      "Bridge": {
+        "count": 116,
+        "rarity": 11.6
+      }
+    },
+    "Background": {
+      "Mint fizz": {
+        "count": 29,
+        "rarity": 2.9
+      },
+      "Newsprint": {
+        "count": 99,
+        "rarity": 9.9
+      },
+      "Bubblegum": {
+        "count": 123,
+        "rarity": 12.3
+      },
+      "Midnight": {
+        "count": 158,
+        "rarity": 15.8
+      },
+      "Violet rays": {
+        "count": 162,
+        "rarity": 16.2
+      },
+      "Pool party": {
+        "count": 178,
+        "rarity": 17.8
+      },
+      "Lilac radio": {
+        "count": 251,
+        "rarity": 25.1
+      }
+    },
+    "Couch": {
+      "Blackberry": {
+        "count": 100,
+        "rarity": 10
+      },
+      "Lavender vinyl": {
+        "count": 177,
+        "rarity": 17.7
+      },
+      "Ultraviolet": {
+        "count": 239,
+        "rarity": 23.9
+      },
+      "Royal velvet": {
+        "count": 484,
+        "rarity": 48.4
+      }
+    },
+    "Clothing": {
+      "Lab coat": {
+        "count": 82,
+        "rarity": 8.2
+      },
+      "Track jacket": {
+        "count": 107,
+        "rarity": 10.7
+      },
+      "Satin lapels": {
+        "count": 135,
+        "rarity": 13.5
+      },
+      "Striped tee": {
+        "count": 196,
+        "rarity": 19.6
+      },
+      "Varsity": {
+        "count": 202,
+        "rarity": 20.2
+      },
+      "Hoodie": {
+        "count": 278,
+        "rarity": 27.8
+      }
+    },
+    "Colorway": {
+      "Lemon": {
+        "count": 89,
+        "rarity": 8.9
+      },
+      "Berry": {
+        "count": 119,
+        "rarity": 11.9
+      },
+      "Seafoam": {
+        "count": 133,
+        "rarity": 13.3
+      },
+      "Ice": {
+        "count": 181,
+        "rarity": 18.1
+      },
+      "Plum": {
+        "count": 225,
+        "rarity": 22.5
+      },
+      "Ink": {
+        "count": 253,
+        "rarity": 25.3
+      }
+    },
+    "Eyewear": {
+      "Pixel shades": {
+        "count": 69,
+        "rarity": 6.9
+      },
+      "Monocle": {
+        "count": 71,
+        "rarity": 7.1
+      },
+      "Cat-eye glasses": {
+        "count": 84,
+        "rarity": 8.4
+      },
+      "Night shift": {
+        "count": 90,
+        "rarity": 9
+      },
+      "Biker shades": {
+        "count": 116,
+        "rarity": 11.6
+      },
+      "Round readers": {
+        "count": 152,
+        "rarity": 15.2
+      },
+      "Bare eyes": {
+        "count": 418,
+        "rarity": 41.8
+      }
+    },
+    "Expression": {
+      "Blissed out": {
+        "count": 149,
+        "rarity": 14.9
+      },
+      "Raised brow": {
+        "count": 234,
+        "rarity": 23.4
+      },
+      "Wide awake": {
+        "count": 271,
+        "rarity": 27.1
+      },
+      "Side-eye": {
+        "count": 346,
+        "rarity": 34.6
+      }
+    },
+    "Balloon": {
+      "Burst": {
+        "count": 174,
+        "rarity": 17.4
+      },
+      "Cloud": {
+        "count": 209,
+        "rarity": 20.9
+      },
+      "Classic": {
+        "count": 617,
+        "rarity": 61.7
+      }
+    },
+    "Accent": {
+      "Eureka": {
+        "count": 121,
+        "rarity": 12.1
+      },
+      "Love": {
+        "count": 169,
+        "rarity": 16.9
+      },
+      "Lightning": {
+        "count": 201,
+        "rarity": 20.1
+      },
+      "Sweat": {
+        "count": 215,
+        "rarity": 21.5
+      },
+      "Sparkles": {
+        "count": 294,
+        "rarity": 29.4
+      }
+    },
+    "Pose": {
+      "Double take": {
+        "count": 228,
+        "rarity": 22.8
+      },
+      "Leaning in": {
+        "count": 340,
+        "rarity": 34
+      },
+      "Listening": {
+        "count": 432,
+        "rarity": 43.2
+      }
+    }
+  },
+  "uniqueSVG": 1000,
+  "uniquePNG": 1000,
+  "imageCID": "bafybeiaumax275hrqcz33aqrwfkdkxm2f5akxpcdtfgkaljdnj7dv2nuzi",
+  "metadataCID": "bafybeiajmxfxcz6lrxactrjik5zh7jrj32nnflnompgoeig6i5755wbprm",
+  "baseURI": "ipfs://bafybeiajmxfxcz6lrxactrjik5zh7jrj32nnflnompgoeig6i5755wbprm/",
+  "contractURI": "ipfs://bafybeiajmxfxcz6lrxactrjik5zh7jrj32nnflnompgoeig6i5755wbprm/collection.json",
+  "samples": [
+    12,
+    131,
+    20,
+    34,
+    1,
+    5,
+    19,
+    14,
+    55,
+    8,
+    6,
+    51
+  ]
+}

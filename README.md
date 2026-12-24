@@ -19,10 +19,12 @@ This source release is for Chris to launch. It contains no live deployment. The 
 | [Deployment script](script/Deploy.s.sol) · [script tests](test/Deploy.t.sol) | Creates one collection (no constructor arguments) and optionally applies launch settings, all from environment variables |
 | [Generator](art/generate.mjs) | Layered vector sources, PNG export, rarity, JSON and two CARs |
 | [Generator guide](generator/README.md) · [Rarity report](generator/rarity-report.md) | One command for quick previews, the rarity report, token ranking and the full release |
-| [Site](site/) | No-build public mint, gallery and Vol. 01 story |
+| [Site source](web/) · [Static export](dist/) | The public mint, gallery and owner settings. Vite, React and TypeScript. **Publish `dist/`.** |
+| [Design](DESIGN.md) · [Site validation](web/VALIDATION.md) | The site's design system, and what was and was not checked |
+| [Generator preview](site/) | The generator's own no-build preview. The site build reads its rarity report and collection file. Do not publish it. |
 | [Sample metadata](site/samples/index.json) · [Collection](site/collection.json) · [Banner](site/banner.png) · [Rarity](site/rarity.json) | Outputs from the bundled seed |
 
-Use Foundry with **solc 0.8.26** installed, Node.js 22+ and optionally Python 3 for the independent release check. Run from the project root. All project dependencies are vendored. No package installation, environment file, RPC or private key is needed for the checks.
+Use Foundry with **solc 0.8.26** installed, Node.js 22+ and optionally Python 3 for the independent release check. Run from the project root. The contract and generator dependencies are vendored; only the site in `web/` uses npm. No package installation, environment file, RPC or private key is needed for the checks.
 
 ```sh
 forge build
@@ -170,7 +172,7 @@ Expect Chris's address, false and zero if you used the defaults. If you set `OPE
 
 ## After launch
 
-Any setting not passed to the script is done by hand here. The script cannot verify source on the explorer, pin IPFS content, freeze the base URI, configure the site or choose team recipients. Chris owns configuration, pin availability, team recipient selection, royalties and public opening. Keep the mint closed until the verified address, URI readbacks and site match. Use the same Ledger, RPC, NFT and derivation path as above.
+Any setting not passed to the script is done by hand here, either with the commands below or on the site: connect the owner wallet and an **Owner settings** section appears with one control for each action in this table. To sign with the Ledger there, add it to a browser wallet such as Rabby or MetaMask. The script cannot verify source on the explorer, pin IPFS content, freeze the base URI, configure the site or choose team recipients. Chris owns configuration, pin availability, team recipient selection, royalties and public opening. Keep the mint closed until the verified address, URI readbacks and site match. Use the same Ledger, RPC, NFT and derivation path as above.
 
 | Owner action | Operational choice |
 | --- | --- |
@@ -206,12 +208,36 @@ Once a token exists, check its URI on-chain, e.g. `cast call "$NFT" 'tokenURI(ui
 
 ## Connect and host the site
 
-1. Preview with `python3 -m http.server 8080 --bind 127.0.0.1 --directory site` and visit `http://127.0.0.1:8080/`. The blank address in [site/config.js](site/config.js) disables minting. The gallery reads bundled metadata and local SVG copies even before pinning.
-2. Replace the empty string in `site/config.js` with the verified **collection contract address** from the creation receipt. Check the explorer link. No deployer key or provider secret belongs on the site.
-3. With an injected EIP-1193 wallet, verify connect, Ink switch, the closed state, supply and wallet allowance. The client uses Ink's public RPC for disconnected reads and receipt tracking. It uses the wallet on Ink for connected reads and mint simulation. Check `forge inspect ShrinksEdition methodIdentifiers` against [ink.js](site/ink.js) if changing the ABI. Only an explicit mint click requests a zero-value transaction.
-4. Publish just the contents of `site/` as a directory, for example with `ipfs add -Qr --cid-version=1 --pin=true site`. Keep that root pinned and use an HTTPS **subdomain** gateway with a trailing slash, or a dedicated custom domain. Paths are relative. Test the published site and connected account again. Repin and update the public link after any configuration change.
+`dist/` is ready to host as plain files. It uses relative paths, so it works from a gateway subpath.
+
+1. **Set the address.** After deployment, put the verified collection contract address in `contractAddress` in both [web/public/shrinks.config.json](web/public/shrinks.config.json) and `dist/shrinks.config.json`. The page reads that file when it opens, so no rebuild is needed. The same file holds the chain ID, public RPCs, explorer and IPFS gateway; put no private key or RPC credential in it. While the address is blank, minting is disabled and says so.
+2. **Preview.** `python3 -m http.server 8080 --bind 127.0.0.1 --directory dist`, then open `http://127.0.0.1:8080/`.
+3. **Check against the closed contract.** Connect a wallet, switch to Ink, and confirm the count, your allowance and the "Mint closed" state. Then connect the owner wallet to open the mint, or use the command above.
+4. **Publish.** `ipfs add -Qr --cid-version=1 --pin=true dist` returns the CID to pin and share. Republish after any change, since the CID changes too.
+
+To change the site itself, use Node.js 22 or newer:
+
+```sh
+cd web
+npm ci
+npm run dev        # local development
+npm run build      # draws the art, checks types and writes ../dist
+npm run preview    # serves the built export
+```
+
+If you adopt a new edition seed, run the generator with `--preview` first; the site build picks it up. Once the public address is known, `SITE_URL=https://your-address/ npm run build` makes the share image address absolute, which most link previews need.
+
+To rerun the interaction tests, run `forge build` at the project root, then in `web/`:
+
+```sh
+npx playwright install chromium
+npm test
+```
+
+They use a local anvil chain and a mock wallet, and send nothing to Ink. Wallets connect directly: installed extensions, Coinbase Wallet, and on phones a link that opens the page inside MetaMask, Coinbase Wallet, Rabby or Phantom. No WalletConnect project ID is needed.
 
 ## Vendored dependencies
 
 - [OpenZeppelin Contracts v5.4.0](https://github.com/OpenZeppelin/openzeppelin-contracts/tree/v5.4.0) under `lib/openzeppelin-contracts/` contains only the Solidity imports needed by this project, with its [MIT license](lib/openzeppelin-contracts/LICENSE). The npm tarball `@openzeppelin/contracts@5.4.0` has SHA-256 `4e4d51f18935b32f0c877bf666ac37f5e5a98e75f03e7a77eb7569f84701f680`.
 - [resvg-js v2.6.2 source](https://github.com/yisibl/resvg-js/tree/v2.6.2) supplies the unmodified ESM loader and renderer in `art/vendor/resvg/` under [MPL-2.0](art/vendor/resvg/LICENSE). The npm tarball `@resvg/resvg-wasm@2.6.2` has SHA-256 `ff51acbb5ee0074601b75c3bea9226a18d346752af787f6d2d3adcdd98493d71`. Rendering is offline, without native package installation.
+- The site's npm packages are pinned in [web/package-lock.json](web/package-lock.json). `dist/` bundles the Grandstander and Atkinson Hyperlegible Next fonts under the SIL Open Font License ([texts](web/public/font-licenses.txt)). The wallet marks in [web/src/wallet-icons.ts](web/src/wallet-icons.ts) come from RainbowKit, MIT.
