@@ -18,6 +18,7 @@ This source release is for Chris to launch. It contains no live deployment. The 
 | [Tests](test/ShrinksEdition.t.sol) | Mint, ownership, supply, metadata, transfers, receiver callbacks and mock pack vault |
 | [Ink deployment](script/Deploy.s.sol) | Creates one collection on chain 57073 with no constructor arguments |
 | [Generator](art/generate.mjs) | Layered vector sources, PNG export, rarity, JSON and two CARs |
+| [Generator guide](generator/README.md) · [Rarity report](generator/rarity-report.md) | One command for quick previews, the rarity report, token ranking and the full release |
 | [Site](site/) | No-build public mint, gallery and Vol. 01 story |
 | [Sample metadata](site/samples/index.json) · [Collection](site/collection.json) · [Banner](site/banner.png) · [Rarity](site/rarity.json) | Outputs from the bundled seed |
 
@@ -44,6 +45,13 @@ Allow several minutes and roughly 500 MB of disk. The default seed is `SHRINKS /
 ```sh
 node art/generate.mjs --seed "Another fifty minutes" --out edition-alternate --preview
 python3 checks/release.py edition-alternate
+```
+
+To look at a few portraits or the rarity tables without the full run, use the single entry point in [generator/](generator/README.md). Its `release` command is the same run as above.
+
+```sh
+node generator/shrinks.mjs preview --ids 1-12
+node generator/shrinks.mjs report
 ```
 
 Keep adopted releases in separate directories outside previous releases when publishing. The full generated files and large CARs stay out of the source repository. This project ships their reproducible sources and one actual vector sample per family.
