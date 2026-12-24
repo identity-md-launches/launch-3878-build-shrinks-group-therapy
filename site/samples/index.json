@@ -1,0 +1,950 @@
+[
+  {
+    "name": "SHRINKS #12 — Foil Hat Frank",
+    "description": "Eleven crypto degens and the therapist they converted. Group Therapy on Ink. They said we needed a shrink. Now they ask us how to buy Bitcoin. SHRINKS: Group Therapy - Shrink Wrapped Edition.",
+    "image": "ipfs://bafybeiaumax275hrqcz33aqrwfkdkxm2f5akxpcdtfgkaljdnj7dv2nuzi/12.png",
+    "attributes": [
+      {
+        "trait_type": "Archetype",
+        "value": "Foil Hat Frank",
+        "rarity": 9.7
+      },
+      {
+        "trait_type": "Character",
+        "value": "Raccoon",
+        "rarity": 9.7
+      },
+      {
+        "trait_type": "Degen type",
+        "value": "Bitcoin OG",
+        "rarity": 9.7
+      },
+      {
+        "trait_type": "Signature",
+        "value": "Tinfoil hat",
+        "rarity": 9.7
+      },
+      {
+        "trait_type": "Speech bubble",
+        "value": "Bitcoin",
+        "rarity": 9.7
+      },
+      {
+        "trait_type": "Background",
+        "value": "Bubblegum",
+        "rarity": 12.3
+      },
+      {
+        "trait_type": "Couch",
+        "value": "Lavender vinyl",
+        "rarity": 17.7
+      },
+      {
+        "trait_type": "Clothing",
+        "value": "Striped tee",
+        "rarity": 19.6
+      },
+      {
+        "trait_type": "Colorway",
+        "value": "Ink",
+        "rarity": 25.3
+      },
+      {
+        "trait_type": "Eyewear",
+        "value": "Bare eyes",
+        "rarity": 41.8
+      },
+      {
+        "trait_type": "Expression",
+        "value": "Wide awake",
+        "rarity": 27.1
+      },
+      {
+        "trait_type": "Balloon",
+        "value": "Classic",
+        "rarity": 61.7
+      },
+      {
+        "trait_type": "Accent",
+        "value": "Eureka",
+        "rarity": 12.1
+      },
+      {
+        "trait_type": "Pose",
+        "value": "Listening",
+        "rarity": 43.2
+      }
+    ],
+    "id": 12,
+    "local": "samples/frank.svg"
+  },
+  {
+    "name": "SHRINKS #131 — Nonna Nonfungible",
+    "description": "Eleven crypto degens and the therapist they converted. Group Therapy on Ink. They said we needed a shrink. Now they ask us how to buy Bitcoin. SHRINKS: Group Therapy - Shrink Wrapped Edition.",
+    "image": "ipfs://bafybeiaumax275hrqcz33aqrwfkdkxm2f5akxpcdtfgkaljdnj7dv2nuzi/131.png",
+    "attributes": [
+      {
+        "trait_type": "Archetype",
+        "value": "Nonna Nonfungible",
+        "rarity": 8.4
+      },
+      {
+        "trait_type": "Character",
+        "value": "Human",
+        "rarity": 37.3
+      },
+      {
+        "trait_type": "Degen type",
+        "value": "NFT collector",
+        "rarity": 8.4
+      },
+      {
+        "trait_type": "Signature",
+        "value": "Cat-eye glasses",
+        "rarity": 8.4
+      },
+      {
+        "trait_type": "Speech bubble",
+        "value": "Framed pixel heart",
+        "rarity": 8.4
+      },
+      {
+        "trait_type": "Background",
+        "value": "Pool party",
+        "rarity": 17.8
+      },
+      {
+        "trait_type": "Couch",
+        "value": "Ultraviolet",
+        "rarity": 23.9
+      },
+      {
+        "trait_type": "Clothing",
+        "value": "Hoodie",
+        "rarity": 27.8
+      },
+      {
+        "trait_type": "Colorway",
+        "value": "Plum",
+        "rarity": 22.5
+      },
+      {
+        "trait_type": "Eyewear",
+        "value": "Cat-eye glasses",
+        "rarity": 8.4
+      },
+      {
+        "trait_type": "Expression",
+        "value": "Side-eye",
+        "rarity": 34.6
+      },
+      {
+        "trait_type": "Balloon",
+        "value": "Cloud",
+        "rarity": 20.9
+      },
+      {
+        "trait_type": "Accent",
+        "value": "Sweat",
+        "rarity": 21.5
+      },
+      {
+        "trait_type": "Pose",
+        "value": "Double take",
+        "rarity": 22.8
+      }
+    ],
+    "id": 131,
+    "local": "samples/nonna.svg"
+  },
+  {
+    "name": "SHRINKS #20 — Hashrate Hank",
+    "description": "Eleven crypto degens and the therapist they converted. Group Therapy on Ink. They said we needed a shrink. Now they ask us how to buy Bitcoin. SHRINKS: Group Therapy - Shrink Wrapped Edition.",
+    "image": "ipfs://bafybeiaumax275hrqcz33aqrwfkdkxm2f5akxpcdtfgkaljdnj7dv2nuzi/20.png",
+    "attributes": [
+      {
+        "trait_type": "Archetype",
+        "value": "Hashrate Hank",
+        "rarity": 8.6
+      },
+      {
+        "trait_type": "Character",
+        "value": "Beaver",
+        "rarity": 8.6
+      },
+      {
+        "trait_type": "Degen type",
+        "value": "Home miner",
+        "rarity": 8.6
+      },
+      {
+        "trait_type": "Signature",
+        "value": "Miner's helmet",
+        "rarity": 8.6
+      },
+      {
+        "trait_type": "Speech bubble",
+        "value": "Bitcoin pickaxe",
+        "rarity": 8.6
+      },
+      {
+        "trait_type": "Background",
+        "value": "Pool party",
+        "rarity": 17.8
+      },
+      {
+        "trait_type": "Couch",
+        "value": "Lavender vinyl",
+        "rarity": 17.7
+      },
+      {
+        "trait_type": "Clothing",
+        "value": "Striped tee",
+        "rarity": 19.6
+      },
+      {
+        "trait_type": "Colorway",
+        "value": "Berry",
+        "rarity": 11.9
+      },
+      {
+        "trait_type": "Eyewear",
+        "value": "Bare eyes",
+        "rarity": 41.8
+      },
+      {
+        "trait_type": "Expression",
+        "value": "Side-eye",
+        "rarity": 34.6
+      },
+      {
+        "trait_type": "Balloon",
+        "value": "Burst",
+        "rarity": 17.4
+      },
+      {
+        "trait_type": "Accent",
+        "value": "Sparkles",
+        "rarity": 29.4
+      },
+      {
+        "trait_type": "Pose",
+        "value": "Leaning in",
+        "rarity": 34
+      }
+    ],
+    "id": 20,
+    "local": "samples/hank.svg"
+  },
+  {
+    "name": "SHRINKS #34 — Gwei Grease",
+    "description": "Eleven crypto degens and the therapist they converted. Group Therapy on Ink. They said we needed a shrink. Now they ask us how to buy Bitcoin. SHRINKS: Group Therapy - Shrink Wrapped Edition.",
+    "image": "ipfs://bafybeiaumax275hrqcz33aqrwfkdkxm2f5akxpcdtfgkaljdnj7dv2nuzi/34.png",
+    "attributes": [
+      {
+        "trait_type": "Archetype",
+        "value": "Gwei Grease",
+        "rarity": 8.6
+      },
+      {
+        "trait_type": "Character",
+        "value": "Human",
+        "rarity": 37.3
+      },
+      {
+        "trait_type": "Degen type",
+        "value": "Gas watcher",
+        "rarity": 8.6
+      },
+      {
+        "trait_type": "Signature",
+        "value": "Spark plug",
+        "rarity": 8.6
+      },
+      {
+        "trait_type": "Speech bubble",
+        "value": "Ethereum",
+        "rarity": 8.6
+      },
+      {
+        "trait_type": "Background",
+        "value": "Midnight",
+        "rarity": 15.8
+      },
+      {
+        "trait_type": "Couch",
+        "value": "Ultraviolet",
+        "rarity": 23.9
+      },
+      {
+        "trait_type": "Clothing",
+        "value": "Track jacket",
+        "rarity": 10.7
+      },
+      {
+        "trait_type": "Colorway",
+        "value": "Plum",
+        "rarity": 22.5
+      },
+      {
+        "trait_type": "Eyewear",
+        "value": "Bare eyes",
+        "rarity": 41.8
+      },
+      {
+        "trait_type": "Expression",
+        "value": "Wide awake",
+        "rarity": 27.1
+      },
+      {
+        "trait_type": "Balloon",
+        "value": "Classic",
+        "rarity": 61.7
+      },
+      {
+        "trait_type": "Accent",
+        "value": "Love",
+        "rarity": 16.9
+      },
+      {
+        "trait_type": "Pose",
+        "value": "Listening",
+        "rarity": 43.2
+      }
+    ],
+    "id": 34,
+    "local": "samples/gwei.svg"
+  },
+  {
+    "name": "SHRINKS #1 — Minty Fresh",
+    "description": "Eleven crypto degens and the therapist they converted. Group Therapy on Ink. They said we needed a shrink. Now they ask us how to buy Bitcoin. SHRINKS: Group Therapy - Shrink Wrapped Edition.",
+    "image": "ipfs://bafybeiaumax275hrqcz33aqrwfkdkxm2f5akxpcdtfgkaljdnj7dv2nuzi/1.png",
+    "attributes": [
+      {
+        "trait_type": "Archetype",
+        "value": "Minty Fresh",
+        "rarity": 7.9
+      },
+      {
+        "trait_type": "Character",
+        "value": "Ghost",
+        "rarity": 7.9
+      },
+      {
+        "trait_type": "Degen type",
+        "value": "One-of-one artist",
+        "rarity": 7.9
+      },
+      {
+        "trait_type": "Signature",
+        "value": "Spray can",
+        "rarity": 7.9
+      },
+      {
+        "trait_type": "Speech bubble",
+        "value": "Pixel skull",
+        "rarity": 7.9
+      },
+      {
+        "trait_type": "Background",
+        "value": "Lilac radio",
+        "rarity": 25.1
+      },
+      {
+        "trait_type": "Couch",
+        "value": "Ultraviolet",
+        "rarity": 23.9
+      },
+      {
+        "trait_type": "Clothing",
+        "value": "Hoodie",
+        "rarity": 27.8
+      },
+      {
+        "trait_type": "Colorway",
+        "value": "Ice",
+        "rarity": 18.1
+      },
+      {
+        "trait_type": "Eyewear",
+        "value": "Bare eyes",
+        "rarity": 41.8
+      },
+      {
+        "trait_type": "Expression",
+        "value": "Raised brow",
+        "rarity": 23.4
+      },
+      {
+        "trait_type": "Balloon",
+        "value": "Cloud",
+        "rarity": 20.9
+      },
+      {
+        "trait_type": "Accent",
+        "value": "Eureka",
+        "rarity": 12.1
+      },
+      {
+        "trait_type": "Pose",
+        "value": "Listening",
+        "rarity": 43.2
+      }
+    ],
+    "id": 1,
+    "local": "samples/minty.svg"
+  },
+  {
+    "name": "SHRINKS #5 — Reverend Rug",
+    "description": "Eleven crypto degens and the therapist they converted. Group Therapy on Ink. They said we needed a shrink. Now they ask us how to buy Bitcoin. SHRINKS: Group Therapy - Shrink Wrapped Edition.",
+    "image": "ipfs://bafybeiaumax275hrqcz33aqrwfkdkxm2f5akxpcdtfgkaljdnj7dv2nuzi/5.png",
+    "attributes": [
+      {
+        "trait_type": "Archetype",
+        "value": "Reverend Rug",
+        "rarity": 7
+      },
+      {
+        "trait_type": "Character",
+        "value": "Vulture",
+        "rarity": 7
+      },
+      {
+        "trait_type": "Degen type",
+        "value": "Memecoin preacher",
+        "rarity": 7
+      },
+      {
+        "trait_type": "Signature",
+        "value": "Chrome microphone",
+        "rarity": 7
+      },
+      {
+        "trait_type": "Speech bubble",
+        "value": "Rolled rug",
+        "rarity": 7
+      },
+      {
+        "trait_type": "Background",
+        "value": "Lilac radio",
+        "rarity": 25.1
+      },
+      {
+        "trait_type": "Couch",
+        "value": "Ultraviolet",
+        "rarity": 23.9
+      },
+      {
+        "trait_type": "Clothing",
+        "value": "Track jacket",
+        "rarity": 10.7
+      },
+      {
+        "trait_type": "Colorway",
+        "value": "Ice",
+        "rarity": 18.1
+      },
+      {
+        "trait_type": "Eyewear",
+        "value": "Bare eyes",
+        "rarity": 41.8
+      },
+      {
+        "trait_type": "Expression",
+        "value": "Raised brow",
+        "rarity": 23.4
+      },
+      {
+        "trait_type": "Balloon",
+        "value": "Burst",
+        "rarity": 17.4
+      },
+      {
+        "trait_type": "Accent",
+        "value": "Sweat",
+        "rarity": 21.5
+      },
+      {
+        "trait_type": "Pose",
+        "value": "Listening",
+        "rarity": 43.2
+      }
+    ],
+    "id": 5,
+    "local": "samples/rug.svg"
+  },
+  {
+    "name": "SHRINKS #19 — Bridge Boss Bea",
+    "description": "Eleven crypto degens and the therapist they converted. Group Therapy on Ink. They said we needed a shrink. Now they ask us how to buy Bitcoin. SHRINKS: Group Therapy - Shrink Wrapped Edition.",
+    "image": "ipfs://bafybeiaumax275hrqcz33aqrwfkdkxm2f5akxpcdtfgkaljdnj7dv2nuzi/19.png",
+    "attributes": [
+      {
+        "trait_type": "Archetype",
+        "value": "Bridge Boss Bea",
+        "rarity": 11.6
+      },
+      {
+        "trait_type": "Character",
+        "value": "Human",
+        "rarity": 37.3
+      },
+      {
+        "trait_type": "Degen type",
+        "value": "Chain hopper",
+        "rarity": 11.6
+      },
+      {
+        "trait_type": "Signature",
+        "value": "Biker shades",
+        "rarity": 11.6
+      },
+      {
+        "trait_type": "Speech bubble",
+        "value": "Bridge",
+        "rarity": 11.6
+      },
+      {
+        "trait_type": "Background",
+        "value": "Violet rays",
+        "rarity": 16.2
+      },
+      {
+        "trait_type": "Couch",
+        "value": "Royal velvet",
+        "rarity": 48.4
+      },
+      {
+        "trait_type": "Clothing",
+        "value": "Track jacket",
+        "rarity": 10.7
+      },
+      {
+        "trait_type": "Colorway",
+        "value": "Ice",
+        "rarity": 18.1
+      },
+      {
+        "trait_type": "Eyewear",
+        "value": "Biker shades",
+        "rarity": 11.6
+      },
+      {
+        "trait_type": "Expression",
+        "value": "Wide awake",
+        "rarity": 27.1
+      },
+      {
+        "trait_type": "Balloon",
+        "value": "Classic",
+        "rarity": 61.7
+      },
+      {
+        "trait_type": "Accent",
+        "value": "Lightning",
+        "rarity": 20.1
+      },
+      {
+        "trait_type": "Pose",
+        "value": "Listening",
+        "rarity": 43.2
+      }
+    ],
+    "id": 19,
+    "local": "samples/bea.svg"
+  },
+  {
+    "name": "SHRINKS #14 — Cold Wallet Walt",
+    "description": "Eleven crypto degens and the therapist they converted. Group Therapy on Ink. They said we needed a shrink. Now they ask us how to buy Bitcoin. SHRINKS: Group Therapy - Shrink Wrapped Edition.",
+    "image": "ipfs://bafybeiaumax275hrqcz33aqrwfkdkxm2f5akxpcdtfgkaljdnj7dv2nuzi/14.png",
+    "attributes": [
+      {
+        "trait_type": "Archetype",
+        "value": "Cold Wallet Walt",
+        "rarity": 7.9
+      },
+      {
+        "trait_type": "Character",
+        "value": "Penguin",
+        "rarity": 7.9
+      },
+      {
+        "trait_type": "Degen type",
+        "value": "Self-custody purist",
+        "rarity": 7.9
+      },
+      {
+        "trait_type": "Signature",
+        "value": "Frozen key",
+        "rarity": 7.9
+      },
+      {
+        "trait_type": "Speech bubble",
+        "value": "Frost lock",
+        "rarity": 7.9
+      },
+      {
+        "trait_type": "Background",
+        "value": "Midnight",
+        "rarity": 15.8
+      },
+      {
+        "trait_type": "Couch",
+        "value": "Lavender vinyl",
+        "rarity": 17.7
+      },
+      {
+        "trait_type": "Clothing",
+        "value": "Varsity",
+        "rarity": 20.2
+      },
+      {
+        "trait_type": "Colorway",
+        "value": "Ink",
+        "rarity": 25.3
+      },
+      {
+        "trait_type": "Eyewear",
+        "value": "Bare eyes",
+        "rarity": 41.8
+      },
+      {
+        "trait_type": "Expression",
+        "value": "Raised brow",
+        "rarity": 23.4
+      },
+      {
+        "trait_type": "Balloon",
+        "value": "Burst",
+        "rarity": 17.4
+      },
+      {
+        "trait_type": "Accent",
+        "value": "Sweat",
+        "rarity": 21.5
+      },
+      {
+        "trait_type": "Pose",
+        "value": "Double take",
+        "rarity": 22.8
+      }
+    ],
+    "id": 14,
+    "local": "samples/walt.svg"
+  },
+  {
+    "name": "SHRINKS #55 — The Floor Sweeper",
+    "description": "Eleven crypto degens and the therapist they converted. Group Therapy on Ink. They said we needed a shrink. Now they ask us how to buy Bitcoin. SHRINKS: Group Therapy - Shrink Wrapped Edition.",
+    "image": "ipfs://bafybeiaumax275hrqcz33aqrwfkdkxm2f5akxpcdtfgkaljdnj7dv2nuzi/55.png",
+    "attributes": [
+      {
+        "trait_type": "Archetype",
+        "value": "The Floor Sweeper",
+        "rarity": 7.9
+      },
+      {
+        "trait_type": "Character",
+        "value": "Skeleton",
+        "rarity": 7.9
+      },
+      {
+        "trait_type": "Degen type",
+        "value": "NFT bargain hunter",
+        "rarity": 7.9
+      },
+      {
+        "trait_type": "Signature",
+        "value": "Broom",
+        "rarity": 7.9
+      },
+      {
+        "trait_type": "Speech bubble",
+        "value": "Heart, skull and cat",
+        "rarity": 7.9
+      },
+      {
+        "trait_type": "Background",
+        "value": "Midnight",
+        "rarity": 15.8
+      },
+      {
+        "trait_type": "Couch",
+        "value": "Royal velvet",
+        "rarity": 48.4
+      },
+      {
+        "trait_type": "Clothing",
+        "value": "Satin lapels",
+        "rarity": 13.5
+      },
+      {
+        "trait_type": "Colorway",
+        "value": "Berry",
+        "rarity": 11.9
+      },
+      {
+        "trait_type": "Eyewear",
+        "value": "Bare eyes",
+        "rarity": 41.8
+      },
+      {
+        "trait_type": "Expression",
+        "value": "Wide awake",
+        "rarity": 27.1
+      },
+      {
+        "trait_type": "Balloon",
+        "value": "Cloud",
+        "rarity": 20.9
+      },
+      {
+        "trait_type": "Accent",
+        "value": "Love",
+        "rarity": 16.9
+      },
+      {
+        "trait_type": "Pose",
+        "value": "Listening",
+        "rarity": 43.2
+      }
+    ],
+    "id": 55,
+    "local": "samples/floor.svg"
+  },
+  {
+    "name": "SHRINKS #8 — Mona Mint",
+    "description": "Eleven crypto degens and the therapist they converted. Group Therapy on Ink. They said we needed a shrink. Now they ask us how to buy Bitcoin. SHRINKS: Group Therapy - Shrink Wrapped Edition.",
+    "image": "ipfs://bafybeiaumax275hrqcz33aqrwfkdkxm2f5akxpcdtfgkaljdnj7dv2nuzi/8.png",
+    "attributes": [
+      {
+        "trait_type": "Archetype",
+        "value": "Mona Mint",
+        "rarity": 10.3
+      },
+      {
+        "trait_type": "Character",
+        "value": "Cat",
+        "rarity": 10.3
+      },
+      {
+        "trait_type": "Degen type",
+        "value": "PFP maximalist",
+        "rarity": 10.3
+      },
+      {
+        "trait_type": "Signature",
+        "value": "Hand mirror",
+        "rarity": 10.3
+      },
+      {
+        "trait_type": "Speech bubble",
+        "value": "Pixel cat",
+        "rarity": 10.3
+      },
+      {
+        "trait_type": "Background",
+        "value": "Midnight",
+        "rarity": 15.8
+      },
+      {
+        "trait_type": "Couch",
+        "value": "Royal velvet",
+        "rarity": 48.4
+      },
+      {
+        "trait_type": "Clothing",
+        "value": "Hoodie",
+        "rarity": 27.8
+      },
+      {
+        "trait_type": "Colorway",
+        "value": "Ink",
+        "rarity": 25.3
+      },
+      {
+        "trait_type": "Eyewear",
+        "value": "Bare eyes",
+        "rarity": 41.8
+      },
+      {
+        "trait_type": "Expression",
+        "value": "Side-eye",
+        "rarity": 34.6
+      },
+      {
+        "trait_type": "Balloon",
+        "value": "Burst",
+        "rarity": 17.4
+      },
+      {
+        "trait_type": "Accent",
+        "value": "Lightning",
+        "rarity": 20.1
+      },
+      {
+        "trait_type": "Pose",
+        "value": "Listening",
+        "rarity": 43.2
+      }
+    ],
+    "id": 8,
+    "local": "samples/mona.svg"
+  },
+  {
+    "name": "SHRINKS #6 — Lawn Guy Larry",
+    "description": "Eleven crypto degens and the therapist they converted. Group Therapy on Ink. They said we needed a shrink. Now they ask us how to buy Bitcoin. SHRINKS: Group Therapy - Shrink Wrapped Edition.",
+    "image": "ipfs://bafybeiaumax275hrqcz33aqrwfkdkxm2f5akxpcdtfgkaljdnj7dv2nuzi/6.png",
+    "attributes": [
+      {
+        "trait_type": "Archetype",
+        "value": "Lawn Guy Larry",
+        "rarity": 8.7
+      },
+      {
+        "trait_type": "Character",
+        "value": "Human",
+        "rarity": 37.3
+      },
+      {
+        "trait_type": "Degen type",
+        "value": "Sat stacker",
+        "rarity": 8.7
+      },
+      {
+        "trait_type": "Signature",
+        "value": "Ear defenders",
+        "rarity": 8.7
+      },
+      {
+        "trait_type": "Speech bubble",
+        "value": "Sprouting Bitcoin",
+        "rarity": 8.7
+      },
+      {
+        "trait_type": "Background",
+        "value": "Lilac radio",
+        "rarity": 25.1
+      },
+      {
+        "trait_type": "Couch",
+        "value": "Lavender vinyl",
+        "rarity": 17.7
+      },
+      {
+        "trait_type": "Clothing",
+        "value": "Track jacket",
+        "rarity": 10.7
+      },
+      {
+        "trait_type": "Colorway",
+        "value": "Plum",
+        "rarity": 22.5
+      },
+      {
+        "trait_type": "Eyewear",
+        "value": "Bare eyes",
+        "rarity": 41.8
+      },
+      {
+        "trait_type": "Expression",
+        "value": "Wide awake",
+        "rarity": 27.1
+      },
+      {
+        "trait_type": "Balloon",
+        "value": "Cloud",
+        "rarity": 20.9
+      },
+      {
+        "trait_type": "Accent",
+        "value": "Sparkles",
+        "rarity": 29.4
+      },
+      {
+        "trait_type": "Pose",
+        "value": "Leaning in",
+        "rarity": 34
+      }
+    ],
+    "id": 6,
+    "local": "samples/larry.svg"
+  },
+  {
+    "name": "SHRINKS #51 — Dr. Inkwell",
+    "description": "Eleven crypto degens and the therapist they converted. Group Therapy on Ink. They said we needed a shrink. Now they ask us how to buy Bitcoin. SHRINKS: Group Therapy - Shrink Wrapped Edition.",
+    "image": "ipfs://bafybeiaumax275hrqcz33aqrwfkdkxm2f5akxpcdtfgkaljdnj7dv2nuzi/51.png",
+    "attributes": [
+      {
+        "trait_type": "Archetype",
+        "value": "Dr. Inkwell",
+        "rarity": 3.4
+      },
+      {
+        "trait_type": "Character",
+        "value": "Octopus",
+        "rarity": 3.4
+      },
+      {
+        "trait_type": "Degen type",
+        "value": "The converted shrink",
+        "rarity": 3.4
+      },
+      {
+        "trait_type": "Signature",
+        "value": "Fountain pen",
+        "rarity": 3.4
+      },
+      {
+        "trait_type": "Speech bubble",
+        "value": "Ink-dipped Bitcoin",
+        "rarity": 3.4
+      },
+      {
+        "trait_type": "Background",
+        "value": "Violet rays",
+        "rarity": 16.2
+      },
+      {
+        "trait_type": "Couch",
+        "value": "Ultraviolet",
+        "rarity": 23.9
+      },
+      {
+        "trait_type": "Clothing",
+        "value": "Satin lapels",
+        "rarity": 13.5
+      },
+      {
+        "trait_type": "Colorway",
+        "value": "Seafoam",
+        "rarity": 13.3
+      },
+      {
+        "trait_type": "Eyewear",
+        "value": "Bare eyes",
+        "rarity": 41.8
+      },
+      {
+        "trait_type": "Expression",
+        "value": "Blissed out",
+        "rarity": 14.9
+      },
+      {
+        "trait_type": "Balloon",
+        "value": "Burst",
+        "rarity": 17.4
+      },
+      {
+        "trait_type": "Accent",
+        "value": "Love",
+        "rarity": 16.9
+      },
+      {
+        "trait_type": "Pose",
+        "value": "Leaning in",
+        "rarity": 34
+      }
+    ],
+    "id": 51,
+    "local": "samples/doc.svg"
+  }
+]

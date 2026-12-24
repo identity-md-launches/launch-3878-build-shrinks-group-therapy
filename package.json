@@ -1,0 +1,10 @@
+{
+  "name": "shrinks-edition",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "generate": "node art/generate.mjs",
+    "test": "node --test checks/*.test.mjs"
+  }
+}

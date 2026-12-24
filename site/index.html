@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Eleven crypto degens and the therapist they converted. Group Therapy on Ink. A 1,000-piece free mint.">
+  <title>SHRINKS: Group Therapy - Shrink Wrapped Edition</title>
+  <link rel="icon" href="./samples/doc.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+<header>
+  <nav class="wrap row" aria-label="Main">
+    <a class="brand" href="#mint"><img src="./wordmark.svg" alt="SHRINKS"></a>
+    <div class="links row"><a href="#mint">Mint</a><a href="#gallery">Gallery</a><a href="#story">Story</a></div>
+    <button id="wallet" class="punch cyan">Connect wallet</button>
+  </nav>
+</header>
+<main>
+  <section id="mint" class="hero">
+    <div class="wrap spread">
+      <div class="intro">
+        <span class="flag">Vol. 01 &nbsp; / &nbsp; Shrink Wrapped Edition</span>
+        <h1><span class="sr">SHRINKS </span>Group Therapy</h1>
+        <p class="bio">Eleven crypto degens and the therapist they converted. Group Therapy on Ink.</p>
+      </div>
+      <div class="featured">
+        <div class="print">
+          <button id="cover" aria-label="Inspect featured portrait"><img id="featured" src="./samples/frank.svg" alt="Foil Hat Frank"></button>
+          <div class="row controls">
+            <button id="prev" aria-label="Previous portrait">←</button>
+            <span id="caption" aria-live="polite">Foil Hat Frank</span>
+            <button id="next" aria-label="Next portrait">→</button>
+          </div>
+        </div>
+      </div>
+      <section class="mint-card" aria-label="Public mint">
+        <div class="row">
+          <h2>Free mint</h2><strong id="state">Preview</strong>
+        </div>
+        <div class="row stats">
+          <span><b id="count">—</b> / 1,000 minted</span>
+          <span id="remaining">2 per wallet</span>
+        </div>
+        <progress id="progress" aria-label="Minted" value="0" max="1000"></progress>
+        <div class="row actions">
+          <div class="qty row">
+            <button id="minus" aria-label="Decrease quantity" disabled>−</button>
+            <output id="quantity">1</output>
+            <button id="plus" aria-label="Increase quantity" disabled>+</button>
+          </div>
+          <button id="action" class="punch dark" disabled>Mint closed</button>
+        </div>
+        <div class="row note"><span>0 ETH · Ink gas applies</span><a id="contract" hidden>View contract ↗</a></div>
+        <div class="feedback" role="status"><span id="message">Preview only. Mint opens after launch.</span> <a id="receipt" hidden>View transaction ↗</a></div>
+      </section>
+    </div>
+  </section>
+  <section id="gallery" class="wrap">
+    <div class="row section-title"><div><span class="eyebrow">The waiting room</span><h2>Meet the group</h2></div>
+      <a href="./rarity.json" download>Rarity report ↓</a>
+    </div>
+    <p>One sample from each family. Tap a portrait to see its traits and how often they appear in the 1,000.</p>
+    <div id="cards"></div>
+    <noscript>Enable JavaScript for wallet access and the interactive gallery. <a href="./contact-sheet.png">View the contact sheet.</a></noscript>
+  </section>
+  <section id="story">
+    <div class="wrap story-inner">
+      <blockquote>“They said we needed a shrink. Now they ask us how to buy <em>Bitcoin.</em>”</blockquote>
+      <div>
+        <span class="eyebrow">Session notes / Vol. 01</span>
+        <h2>Fifty minutes on the purple couch</h2>
+        <p>For years, the minute someone mentioned Bitcoin at dinner, somebody changed the subject. Then the White House announced a Strategic Bitcoin Reserve, and suddenly the family group chat had questions.</p>
+        <p>Eleven degens each get fifty minutes on the purple couch to explain mining, memecoins and pixel art. By the twelfth appointment, Dr. Inkwell has switched seats.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap row"><img class="brand" src="./wordmark.svg" alt="SHRINKS"><span>Shrink Wrapped Edition · Ink 57073</span><a href="#mint">Back to mint ↑</a></footer>
+<dialog id="details" aria-labelledby="detailName">
+  <button id="close" aria-label="Close portrait">×</button>
+  <div class="detail-grid">
+    <img id="detailImage" alt="">
+    <div><span id="number" class="eyebrow"></span><h2 id="detailName"></h2>
+      <table><thead><tr><th>Trait</th><th>Value</th><th>Rarity</th></tr></thead><tbody id="traits"></tbody></table>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>
