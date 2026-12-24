@@ -8,32 +8,83 @@ Eleven crypto degens and the therapist they converted. Group Therapy on Ink.
 
 For years, the minute someone mentioned Bitcoin at dinner, somebody changed the subject. Then the White House announced a Strategic Bitcoin Reserve, and suddenly the family group chat had questions. Eleven degens each get fifty minutes on the purple couch to explain mining, memecoins and pixel art. By the twelfth appointment, Dr. Inkwell has switched seats.
 
-This source release is for Chris to launch. It contains no live deployment. The existing Shrink Wrapped contracts are independent. No vault address, $SHRINK balance, backend or signing service is required.
+This repository is the source for a 1,000-piece free-mint NFT collection for Ink (chain ID 57073): one ERC-721 contract, a deterministic art and metadata generator, and a static mint and gallery site. It is a source release for Chris to launch from his own Ledger. It is separate from the existing Shrink Wrapped contracts (ShrinkPackVault, ShrinkSealNFT, ShrinkStreakVault, ShrinkFeeRouter), none of which are in this repository or touched by it. No vault address, $SHRINK balance, backend or signing service is required.
 
-## Contents and checks
+## Status: read this first
 
-| Path | Purpose |
-| --- | --- |
-| [ShrinksEdition](src/ShrinksEdition.sol) | Non-upgradeable ERC-721 with ERC-2981, symbol SHRINKS |
-| [Tests](test/ShrinksEdition.t.sol) | Mint, ownership, supply, metadata, transfers, receiver callbacks and mock pack vault |
-| [Deployment script](script/Deploy.s.sol) · [script tests](test/Deploy.t.sol) | Creates one collection (no constructor arguments) and optionally applies launch settings, all from environment variables |
-| [Generator](art/generate.mjs) | Layered vector sources, PNG export, rarity, JSON and two CARs |
-| [Generator guide](generator/README.md) · [Rarity report](generator/rarity-report.md) | One command for quick previews, the rarity report, token ranking and the full release |
-| [Site source](web/) · [Static export](dist/) | The public mint, gallery and owner settings. Vite, React and TypeScript. **Publish `dist/`.** |
-| [Design](DESIGN.md) · [Site validation](web/VALIDATION.md) | The site's design system, and what was and was not checked |
-| [Generator preview](site/) | The generator's own no-build preview. The site build reads its rarity report and collection file. Do not publish it. |
-| [Sample metadata](site/samples/index.json) · [Collection](site/collection.json) · [Banner](site/banner.png) · [Rarity](site/rarity.json) | Outputs from the bundled seed |
+- **Nothing is deployed.** No transaction has been sent to Ink or any public chain. There is no contract address, and the site ships with an empty one, so its mint button is disabled until Chris sets it.
+- **Not audited.** The contract has unit, fuzz and invariant tests on Foundry's local EVM. That is not a security review. Get one before pointing real users at it.
+- **Nothing is pinned.** The IPFS CIDs in `site/rarity.json`, `site/collection.json` and the bundled sample metadata are computed locally. They resolve nowhere until someone imports the two CAR files into IPFS and keeps them pinned.
+- **The 1,000 images are not in the repository.** Only 36 sample SVGs, a contact sheet and a banner are committed. The full edition (about 420 MB) is produced by one command, takes about four minutes, and reproduces the same CIDs.
+- **The pack vault is a mock.** Shrink Wrapped compatibility is tested against a stand-in written from the brief's description of ShrinkPackVault. The real vault was never available to test against.
+- **The launch runbook was never executed.** The Ledger, broadcast and explorer-verification commands below are written from the tools' documentation. Only the local dry run of the deploy script was run.
+- **The artwork for every token ID is public before mint.** IDs are issued in transaction order and there is no reveal, so a minter can aim for a rare piece. The two-per-wallet cap is per address and does not stop one person using several.
+- **The owner is fixed in bytecode** as `0x506AEC168001d147af25844cCa71d53ca8235C52`. Deploying from another account still makes that address the owner. `renounceOwnership()` is inherited and live: calling it permanently removes the ability to open or pause the mint.
+- **The site's browser tests were not re-run for this documentation** (Chromium would not start on the machine used). Their last reported result is in [web/VALIDATION.md](web/VALIDATION.md). Real wallets, phones and screen readers were never tested.
 
-Use Foundry with **solc 0.8.26** installed, Node.js 22+ and optionally Python 3 for the independent release check. Run from the project root. The contract and generator dependencies are vendored; only the site in `web/` uses npm. No package installation, environment file, RPC or private key is needed for the checks.
+## Quick start
+
+You need [Foundry](https://getfoundry.sh) and Node.js 22 or newer. Python 3 is optional. Run everything from the repository root. The contract and generator dependencies are committed, so these steps need no `npm install`, no network, no RPC and no key. Foundry uses solc 0.8.26 and fetches it on first use if it is not already installed.
+
+**Build and test**
 
 ```sh
 forge build
-FOUNDRY_FUZZ_SEED=0x23fb7b02b9805b09b952f7e02eedc97bc1950d81244863e35ea030d09a8c0b26 forge test
-forge fmt --check
+forge test
 node --test checks/*.test.mjs
 ```
 
-The site tests use a simulated provider and page to exercise the mint controls and gallery. Foundry tests use the local EVM. Review the final code and operator procedures independently before launch. The tests do not constitute a security audit.
+Expected: 71 Foundry tests pass in 10 suites (about a minute and a half; the invariant and wallet-gas suites are the slow ones) and 13 Node tests pass. To repeat the exact fuzz inputs used during review, prefix the test command with `FOUNDRY_FUZZ_SEED=0x23fb7b02b9805b09b952f7e02eedc97bc1950d81244863e35ea030d09a8c0b26`.
+
+`forge fmt --check` currently reports differences in `test/utils/Cheats.sol` and `test/ShrinksEditionWalletGas.t.sol` with Foundry 1.9.0. They are line-wrapping only and do not affect the build or tests.
+
+**Use it**
+
+```sh
+node generator/shrinks.mjs preview --ids 1-12          # 12 portraits into edition-preview/, a few seconds
+forge script script/Deploy.s.sol:Deploy                # local dry run of the deployment, sends nothing
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist   # the site at http://127.0.0.1:8080/
+```
+
+The preview refuses to overwrite an existing folder; delete `edition-preview/` or pass `--out` to run it again. The rest of this file is the launch path in order: [generate](#generate-the-edition), [pin](#pin-and-check-ipfs), [deploy and verify](#chriss-deployment-runbook), [configure and open](#after-launch), [connect the site](#connect-and-host-the-site).
+
+## Reference
+
+| Document | Covers |
+| --- | --- |
+| [docs/CONTRACT.md](docs/CONTRACT.md) | Every contract and deploy-script function, who may call it, and each revert |
+| [docs/SITE.md](docs/SITE.md) | Every part of the site a visitor or the owner can reach, its states and error messages, and the config file |
+| [generator/README.md](generator/README.md) · [generator/rarity-report.md](generator/rarity-report.md) | Generator commands, layers, determinism, and the rarity tables for the bundled seed |
+| [DESIGN.md](DESIGN.md) · [web/VALIDATION.md](web/VALIDATION.md) | The site's design system, and what the site's author did and did not check |
+
+## Where the repository differs from the brief
+
+| The brief asked for | What is here |
+| --- | --- |
+| The owner is Chris's address | True, and stricter than a setting: it is a constant in the contract. The deploy script's `OWNER` variable is only an assertion. Changing the owner before launch means editing the source |
+| A deploy script for Ink 57073 | The script is chain-neutral. It refuses other chains only when `CHAIN_ID=57073` is exported, as the runbook does. `foundry.toml` holds no Ink RPC or explorer entry; both are passed on the command line |
+| 1,000 portraits, SVG source plus PNG export | Produced on demand, not committed. A full run was repeated while writing this file and gave the committed CIDs, with `checks/release.py` passing |
+| A gallery of generated samples reading metadata | The gallery reads 36 bundled sample metadata entries and local SVG files. It does not read `tokenURI` or IPFS. Only a wallet's own freshly minted pieces are loaded through `tokenURI` and the gateway |
+| Wallet connect | Injected browser wallets (EIP-6963), Coinbase Wallet, and "open in wallet" links on phones. There is no WalletConnect QR pairing |
+| A static site | There are two: the React site in `web/` exported to `dist/` (publish this), and an older no-build page in `site/` kept as the generator's preview (do not publish) |
+| Trait layers: headwear/signature item, eyewear, clothing… | Headwear and held items are one `Signature` trait fixed by the archetype, as are species, degen type and the speech bubble's subject. The independently drawn traits are background, couch, clothing, colorway, eyewear, expression, balloon outline, accent and pose |
+| Rarity in each attribute | `rarity` is the observed percentage of the 1,000 with that value. It is an extra key beside `trait_type` and `value`; marketplaces ignore it |
+| Seal into the vault and get it back | Shown against mock vaults only, by `safeTransferFrom` and by approve-then-pull |
+| Not in the brief | Two-step ownership transfer, a reentrancy guard on both mint paths, an on-page owner panel, a rarity ranking command, and an independent Python verifier for the CAR files |
+
+## Contents
+
+| Path | Purpose |
+| --- | --- |
+| [src/ShrinksEdition.sol](src/ShrinksEdition.sol) | Non-upgradeable ERC-721 with ERC-2981, symbol SHRINKS |
+| [test/](test/) | [Core](test/ShrinksEdition.t.sol), [edge cases](test/ShrinksEditionEdges.t.sol), [invariants](test/ShrinksEditionInvariant.t.sol), [wallet-gas replays](test/ShrinksEditionWalletGas.t.sol), [deploy script](test/Deploy.t.sol), and the [mock vault and wallets](test/utils/Mocks.sol) |
+| [script/Deploy.s.sol](script/Deploy.s.sol) | Creates one collection (no constructor arguments) and optionally applies launch settings, all from environment variables |
+| [art/](art/) | The generator: cast and weights, drawings, PNG rendering, CAR writer. [art/generate.mjs](art/generate.mjs) is the full release |
+| [generator/](generator/README.md) | One command-line entry point for previews, the rarity report, token ranking and the full release |
+| [checks/](checks/) | Node tests for the generator and the `site/` preview, and [release.py](checks/release.py), which verifies a finished release |
+| [web/](web/) → [dist/](dist/) | Source and static export of the public mint, gallery and owner settings. **Publish `dist/`** |
+| [site/](site/) | The generator's own preview page and the bundled seed's [rarity](site/rarity.json), [collection file](site/collection.json), [banner](site/banner.png) and [contact sheet](site/contact-sheet.png). Do not publish it |
+| [lib/](lib/), [art/vendor/](art/vendor/) | Vendored OpenZeppelin Contracts and the resvg renderer |
 
 ## Generate the edition
 
@@ -91,6 +142,8 @@ ipfs cat "/ipfs/$META/collection.json" | cmp - edition/metadata/collection.json
 Compare the returned roots with **that release's** report. Check access from an independent gateway, including the image URIs, cover and banner. For the bundled preview, compare with [site/rarity.json](site/rarity.json) too. Maintain redundant pins and retain local archives. Re-encoding, re-chunking or changing the artwork or JSON can change CIDs. The URIs here describe locally generated data and have no availability guarantee until Chris pins it.
 
 ## Contract behavior
+
+A summary. The full list of functions, permissions and reverts is in [docs/CONTRACT.md](docs/CONTRACT.md).
 
 - Public mint starts closed. `mint(uint256)` issues one or two to the caller for zero ETH, with a lifetime public allowance of two per address. Ink network gas still applies. Sending value reverts. Ownership, incoming transfers and team allocations never refill or consume the public allowance.
 - Token IDs run from 1 through 1,000 in transaction order. `totalSupply()` counts all issuance. There is no burn, random on-chain draw or hidden reveal. The public seed and ordering make the upcoming artwork predictable. A wallet cap cannot prevent one person using multiple addresses.
@@ -155,7 +208,7 @@ forge script script/Deploy.s.sol:Deploy --rpc-url "$RPC" --chain 57073 \
   --sender "$OWNER" --ledger --mnemonic-derivation-paths "$HD" --broadcast
 ```
 
-Record the creation transaction and the newly created contract address from its receipt. Use that address below. Confirm the bytecode and initial state. Verify the exact source with the [Blockscout per-instance route](https://docs.blockscout.com/devs/verification/foundry-verification).
+The verification commands below have not been run against Ink Explorer; check the explorer's current API route if they fail. Record the creation transaction and the newly created contract address from its receipt. Use that address below. Confirm the bytecode and initial state. Verify the exact source with the [Blockscout per-instance route](https://docs.blockscout.com/devs/verification/foundry-verification).
 
 ```sh
 read -r -p "Deployed ShrinksEdition address " NFT
@@ -208,7 +261,7 @@ Once a token exists, check its URI on-chain, e.g. `cast call "$NFT" 'tokenURI(ui
 
 ## Connect and host the site
 
-`dist/` is ready to host as plain files. It uses relative paths, so it works from a gateway subpath.
+`dist/` is ready to host as plain files. It uses relative paths, so it works from a gateway subpath. [docs/SITE.md](docs/SITE.md) describes every screen, state and error.
 
 1. **Set the address.** After deployment, put the verified collection contract address in `contractAddress` in both [web/public/shrinks.config.json](web/public/shrinks.config.json) and `dist/shrinks.config.json`. The page reads that file when it opens, so no rebuild is needed. The same file holds the chain ID, public RPCs, explorer and IPFS gateway; put no private key or RPC credential in it. While the address is blank, minting is disabled and says so.
 2. **Preview.** `python3 -m http.server 8080 --bind 127.0.0.1 --directory dist`, then open `http://127.0.0.1:8080/`.
@@ -234,7 +287,7 @@ npx playwright install chromium
 npm test
 ```
 
-They use a local anvil chain and a mock wallet, and send nothing to Ink. Wallets connect directly: installed extensions, Coinbase Wallet, and on phones a link that opens the page inside MetaMask, Coinbase Wallet, Rabby or Phantom. No WalletConnect project ID is needed.
+They use a local anvil chain and a mock wallet, and send nothing to Ink. Chromium needs its system libraries (`npx playwright install-deps chromium`, which asks for root) or it fails to start. Wallets connect directly: installed extensions, Coinbase Wallet, and on phones a link that opens the page inside MetaMask, Coinbase Wallet, Rabby or Phantom. No WalletConnect project ID is needed.
 
 ## Vendored dependencies
 
