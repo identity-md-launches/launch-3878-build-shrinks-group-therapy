@@ -415,12 +415,14 @@ contract SettingsEdgesTest is EdgeSetup {
         assertEq(other.pendingOwner(), address(0), "pending");
     }
 
-    function test_deployScriptRunsOnInkOnly() public {
+    function test_deployScriptHonoursChainId() public {
         Deploy script = new Deploy();
-        vm.expectRevert(bytes("Ink mainnet only"));
-        script.run();
+        Deploy.Config memory cfg = script.defaults();
+        cfg.chainId = 57073;
+        vm.expectRevert(bytes("Deploy: wrong chain"));
+        script.deploy(cfg);
         vm.chainId(57073);
-        ShrinksEdition deployed = script.run();
+        ShrinksEdition deployed = script.deploy(cfg);
         assertEq(deployed.owner(), CHRIS, "owner");
         assertEq(deployed.MAX_SUPPLY(), 1000, "supply");
         assertFalse(deployed.mintOpen(), "starts closed");

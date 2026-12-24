@@ -16,7 +16,7 @@ This source release is for Chris to launch. It contains no live deployment. The 
 | --- | --- |
 | [ShrinksEdition](src/ShrinksEdition.sol) | Non-upgradeable ERC-721 with ERC-2981, symbol SHRINKS |
 | [Tests](test/ShrinksEdition.t.sol) | Mint, ownership, supply, metadata, transfers, receiver callbacks and mock pack vault |
-| [Ink deployment](script/Deploy.s.sol) | Creates one collection on chain 57073 with no constructor arguments |
+| [Deployment script](script/Deploy.s.sol) · [script tests](test/Deploy.t.sol) | Creates one collection (no constructor arguments) and optionally applies launch settings, all from environment variables |
 | [Generator](art/generate.mjs) | Layered vector sources, PNG export, rarity, JSON and two CARs |
 | [Generator guide](generator/README.md) · [Rarity report](generator/rarity-report.md) | One command for quick previews, the rarity report, token ranking and the full release |
 | [Site](site/) | No-build public mint, gallery and Vol. 01 story |
@@ -98,6 +98,37 @@ Compare the returned roots with **that release's** report. Check access from an 
 - A minted token returns an empty URI until the base is set. Unminted IDs revert. `tokenURI(42)` appends `42.json` to a slash-terminated prefix. Freezing an unset base reverts. The collection-level `contractURI` remains editable after the token metadata freeze.
 - Chris is the explicit initial owner, independent of the deploying caller. The owner can exercise the powers below. Only the nominated successor can complete the two-step handover. Protect the owner wallet. Inherited `renounceOwnership()` permanently disables administration, including reopening a paused mint.
 
+## Deployment script parameters
+
+[script/Deploy.s.sol](script/Deploy.s.sol) reads every value from environment variables. `run()` only reads them into a `Config` and calls `deploy(Config)`. The [script tests](test/Deploy.t.sol) call `deploy` directly with explicit values and never set the environment. Nothing is tied to one chain. With no variables set, the script creates the collection and nothing else.
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `OWNER` | `0x506AEC168001d147af25844cCa71d53ca8235C52` (the `CHRIS` constant in the contract) | The owner the new contract must report. `ShrinksEdition` fixes its owner in bytecode, so this is a check, not a setting. Any other value stops the script before it creates anything. |
+| `DEPLOYER` | value of `OWNER` | The account that signs the creation and every owner call. It must match the `--sender`/Ledger account. It may differ from `OWNER` only when no owner action below is requested. |
+| `CHAIN_ID` | `0` (any chain) | If nonzero, the script refuses to run unless `block.chainid` equals it. Use `57073` for Ink. |
+| `BASE_URI` | empty (skip) | Calls `setBaseURI`. Must end in `/`, e.g. the release's `ipfs://<metadataCID>/`. |
+| `CONTRACT_URI` | empty (skip) | Calls `setContractURI`, e.g. `ipfs://<metadataCID>/collection.json`. |
+| `ROYALTY_BPS` | `0` (skip, royalty stays 0%) | ERC-2981 rate in basis points, 0 to 500. If it is nonzero, the script calls `setRoyalty`. |
+| `ROYALTY_RECEIVER` | unset | Royalty receiver. Required when `ROYALTY_BPS` is nonzero. |
+| `RESERVE_AMOUNT` | `0` (skip) | Team pieces minted by `reserve`, 0 to 20. These count within the 1,000. |
+| `RESERVE_TO` | unset | Team recipient. Required when `RESERVE_AMOUNT` is nonzero. A contract recipient must implement `onERC721Received`. |
+| `OPEN_MINT` | `false` | If `true`, calls `setMintOpen(true)` as the last step. Leave it `false` to open later by hand (recommended). |
+
+The script never calls `freezeBaseURI()`. Freezing is irreversible and stays a separate manual step (see below). Configuration problems are caught before the creation transaction: a wrong chain, an unexpected owner, owner actions with a different deployer, a royalty above 500 or without a receiver, or a reserve above 20 or without a recipient.
+
+**Dry run (local simulation, no RPC, nothing broadcast).** Without `--rpc-url`, Forge runs the script in a local EVM. It needs no key and sends nothing.
+
+```sh
+forge script script/Deploy.s.sol:Deploy
+# with launch settings, still local
+BASE_URI=ipfs://bafyexample/ CONTRACT_URI=ipfs://bafyexample/collection.json \
+  RESERVE_TO=0x506AEC168001d147af25844cCa71d53ca8235C52 RESERVE_AMOUNT=20 \
+  forge script script/Deploy.s.sol:Deploy
+```
+
+The final URIs, any royalty receiver and the team recipient are Chris's decisions. The example values above are for the local run only.
+
 ## Chris's deployment runbook
 
 The following is for the operator after review and pinning. These commands include live transactions when explicitly marked. Use [Ink mainnet](https://docs.inkonchain.com/general/network-information), chain ID **57073** (`0xdef1`), ETH for gas, and [Ink Explorer](https://explorer.inkonchain.com). Compiler configuration is solc 0.8.26, Cancun, optimizer enabled with 200 runs. Preserve the exact checkout and build settings.
@@ -106,14 +137,16 @@ Unlock Chris's Ledger, open the Ethereum app and use the derivation path for his
 
 ```sh
 RPC=https://rpc-gel.inkonchain.com
-OWNER=0x506AEC168001d147af25844cCa71d53ca8235C52
+export OWNER=0x506AEC168001d147af25844cCa71d53ca8235C52 CHAIN_ID=57073
+# Optional launch settings from the table above, e.g.:
+# export BASE_URI=... CONTRACT_URI=... ROYALTY_RECEIVER=... ROYALTY_BPS=... RESERVE_TO=... RESERVE_AMOUNT=...
 cast chain-id --rpc-url "$RPC"
 read -r -p "Ledger account derivation path " HD
 cast wallet address --ledger --mnemonic-derivation-path "$HD"
 forge script script/Deploy.s.sol:Deploy --rpc-url "$RPC" --sender "$OWNER"
 ```
 
-The last line simulates. Confirm chain 57073, signer, gas budget and the single creation. **The next command broadcasts** after Ledger approval. The script uses a fixed signer and refuses other chain IDs.
+The last line simulates against Ink without broadcasting. Confirm chain 57073, signer, gas budget, the single creation and any configured owner calls. **The next command broadcasts.** Each transaction needs Ledger approval. The deployer defaults to `OWNER` and must be the Ledger account.
 
 ```sh
 forge script script/Deploy.s.sol:Deploy --rpc-url "$RPC" --chain 57073 \
@@ -133,11 +166,11 @@ forge verify-contract "$NFT" src/ShrinksEdition.sol:ShrinksEdition \
   --verifier-url https://explorer.inkonchain.com/api/ --watch
 ```
 
-Expect Chris's address, false and zero. Inspect the Code tab on the explorer. If the API route is unavailable, use [Ink's verification form](https://docs.inkonchain.com/build/tutorials/verify-smart-contract) with Solidity Standard JSON from `forge verify-contract "$NFT" src/ShrinksEdition.sol:ShrinksEdition --chain 57073 --show-standard-json-input`, the pinned compiler and no constructor arguments.
+Expect Chris's address, false and zero if you used the defaults. If you set `OPEN_MINT` or `RESERVE_AMOUNT`, expect those values instead. Inspect the Code tab on the explorer. If the API route is unavailable, use [Ink's verification form](https://docs.inkonchain.com/build/tutorials/verify-smart-contract) with Solidity Standard JSON from `forge verify-contract "$NFT" src/ShrinksEdition.sol:ShrinksEdition --chain 57073 --show-standard-json-input`, the pinned compiler and no constructor arguments.
 
 ## After launch
 
-Chris owns configuration, pin availability, team recipient selection, royalties and public opening. Keep the mint closed until the verified address, URI readbacks and site match. Use the same Ledger, RPC, NFT and derivation path as above.
+Any setting not passed to the script is done by hand here. The script cannot verify source on the explorer, pin IPFS content, freeze the base URI, configure the site or choose team recipients. Chris owns configuration, pin availability, team recipient selection, royalties and public opening. Keep the mint closed until the verified address, URI readbacks and site match. Use the same Ledger, RPC, NFT and derivation path as above.
 
 | Owner action | Operational choice |
 | --- | --- |

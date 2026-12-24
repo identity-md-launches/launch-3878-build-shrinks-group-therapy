@@ -183,9 +183,15 @@ contract SettingsTest is Setup {
 
     function testDeploymentNetworkGuard() public {
         Deploy script = new Deploy();
-        script.checkNetwork(57073);
-        vm.expectRevert(bytes("Ink mainnet only"));
-        script.checkNetwork(1);
+        Deploy.Config memory cfg = script.defaults();
+        script.validate(cfg); // CHAIN_ID 0 accepts any chain
+        cfg.chainId = block.chainid;
+        script.validate(cfg);
+        cfg.chainId = 57073;
+        if (block.chainid != 57073) {
+            vm.expectRevert(bytes("Deploy: wrong chain"));
+            script.validate(cfg);
+        }
     }
 
     function testOnlyOwnerControlsSettings() public {
